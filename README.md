@@ -37,8 +37,6 @@ DataSet.xlsx has two sheets:
 
 ## Contact
 
-Open an issue on this repository.
-
-I left out your email, since the page is public. I also left out a licence and co-author names: agree both with Hammad, Umer and your supervisor first.
-
-"Nothing has been estimated" comes from the old manuscript, and I haven't checked values against the source papers. Keep that line only if it's true.
+Muhammad Wajih un Noor Abbasi
+Pakistan Institute of Engineering and Applied Sciences (PIEAS)
+Email: [mwunabbasi04@gmail.com](mailto:mwunabbasi04@gmail.com).
