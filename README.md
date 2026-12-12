@@ -37,6 +37,6 @@ DataSet.xlsx has two sheets:
 
 ## Contact
 
-Muhammad Wajih un Noor Abbasi
-Pakistan Institute of Engineering and Applied Sciences (PIEAS)
-Email: [mwunabbasi04@gmail.com](mailto:mwunabbasi04@gmail.com).
+- Muhammad Wajih un Noor Abbasi
+- Pakistan Institute of Engineering and Applied Sciences (PIEAS)
+- Email: [mwunabbasi04@gmail.com](mailto:mwunabbasi04@gmail.com).
