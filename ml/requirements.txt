@@ -1,0 +1,8 @@
+# tested with these or newer (Python 3.9)
+scikit-learn>=1.6
+pandas>=2.3
+numpy>=2.0
+openpyxl>=3.1
+joblib>=1.5
+pymatgen>=2024.8
+matplotlib>=3.9  # only for figures/make_figure.py
