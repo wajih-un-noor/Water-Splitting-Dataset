@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below."
+title: "Water splitting electrocatalyst dataset"
+type: dataset
+authors:
+  - family-names: "Abbasi"
+    given-names: "Muhammad Wajih un Noor"
+    affiliation: "Pakistan Institute of Engineering and Applied Sciences (PIEAS)"
+url: "https://github.com/wajih-un-noor/Water-Splitting-Dataset"
+license: CC-BY-4.0
