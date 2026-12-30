@@ -56,20 +56,26 @@ better than guessing the median.
 
 ## Run it
 
-From the repository root:
+You need Python 3.9 or newer. Download the repository (Code, then Download ZIP,
+or `git clone`), open a terminal in its folder and run these one at a time:
 
 ```
-pip install -r ml/requirements.txt
-python ml/clean.py
-python ml/final_model.py
-python ml/app.py
+python3 -m pip install -r ml/requirements.txt
+python3 ml/clean.py
+python3 ml/final_model.py
+python3 ml/app.py
 ```
 
-The last command opens the prediction page at http://127.0.0.1:8000.
+On Windows, type `python` instead of `python3`.
+
+The last command opens the prediction page in your browser, normally at
+`http://127.0.0.1:8000`. The page runs on your own computer, so it only works
+while that command is running. Press Ctrl+C to stop it.
 
 ## Licence
 
-Code: MIT (see `LICENSE`). Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Code: MIT (see `LICENSE`). Data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/),
+a licence that lets anyone reuse the data if they give credit.
 If you use the data, please cite this repository (see `CITATION.cff`) and the
 original papers.
 
