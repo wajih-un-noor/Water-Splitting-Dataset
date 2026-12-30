@@ -21,7 +21,7 @@ R = B["report"]
 
 
 def predict(composition, cls="HEA", medium="alkaline", conc=1.0, substrate="not reported", loading=np.nan):
-    metals = {k: v for k, v in parse_composition(composition).items() if k in METALS}
+    metals = {k: v for k, v in parse_composition(composition).items() if k in METALS and v > 0}
     if not metals:
         raise ValueError("No metal was recognised. Write element symbols, for example FeCoNiCrMn or Fe40Ni60.")
     row = featurize(composition, cls, medium, conc, 0, np.nan, substrate, "", loading)
@@ -54,6 +54,19 @@ def select(name, options, current):
     return f'<select name="{name}">{items}</select>'
 
 
+def number(text, label, default):
+    """A form value as a number of zero or more; empty means the default."""
+    if not text:
+        return default
+    try:
+        value = float(text)
+    except ValueError:
+        value = -1.0
+    if not 0 <= value < float("inf"):
+        raise ValueError(f"{label} must be a number, zero or more.")
+    return value
+
+
 def page(q):
     g = lambda k, d="": q.get(k, [d])[0].strip()
     comp, cls, medium = g("composition"), g("cls", "HEA"), g("medium", "alkaline")
@@ -62,7 +75,7 @@ def page(q):
     result = ""
     if comp:
         try:
-            r = predict(comp, cls, medium, float(conc or 1), sub, float(loading) if loading else np.nan)
+            r = predict(comp, cls, medium, number(conc, "Concentration", 1.0), sub, number(loading, "Loading", np.nan))
             warns = "".join(f"<li>{e(w)}</li>" for w in r["warnings"])
             rows = "".join(f"<tr><td>{e(str(a['Catalyst / Material']))}</td><td>{a['eta@10 (mV)']:g}</td><td>{e(str(a.medium))}</td>"
                            f"<td>{100 * (1 - a.distance):.0f}%</td><td>{e(str(a.DOI))}</td></tr>" for _, a in r["similar"].iterrows())
@@ -108,8 +121,19 @@ class Handler(BaseHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
-    print(f"Open http://127.0.0.1:{PORT}  (press Ctrl+C to stop)")
+    for port in range(PORT, PORT + 10):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+            break
+        except OSError:
+            continue
+    else:
+        sys.exit(f"Ports {PORT} to {PORT + 9} are all in use. Close another local server and try again.")
+    url = f"http://127.0.0.1:{port}"
+    print(f"Open {url} and keep this window open while you use it (Ctrl+C stops it).", flush=True)
     if "--no-browser" not in sys.argv:
-        webbrowser.open(f"http://127.0.0.1:{PORT}")
-    server.serve_forever()
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\nStopped.")

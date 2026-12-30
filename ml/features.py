@@ -90,7 +90,7 @@ SYNTHESIS = dict(hydrothermal="hydrothermal|solvothermal", electrodeposition="el
 
 def featurize(name, material_class, medium, conc, seawater, temperature, substrate, synthesis, loading):
     comp = parse_composition(name)
-    metals = {k: v for k, v in comp.items() if k in METALS}
+    metals = {k: v for k, v in comp.items() if k in METALS and v > 0}
     total = sum(metals.values())
     frac = {k: v / total for k, v in metals.items()} if total else {}
     f = {f"frac_{m}": frac.get(m, 0.0) for m in METALS}

@@ -1,5 +1,5 @@
 """Publication-based train/validation/test split, RFE, model selection, final test, repeated-split check."""
-import json, warnings
+import hashlib, json, warnings
 import joblib
 import numpy as np
 import pandas as pd
@@ -97,8 +97,11 @@ def main():
     d[["Serial No.", "Paper No.", "DOI", "split"]].to_csv(OUT / "split.csv", index=False)
     (OUT / "models").mkdir(exist_ok=True)
     results, feats, curves, repeats = [], {}, [], []
+    # results saved by an earlier run are reused only if the data and code have not changed
+    inputs = [OUT / "data_clean.csv", ROOT / "ml" / "composition_overrides.csv", ROOT / "ml" / "features.py", ROOT / "ml" / "train.py"]
+    stamp = hashlib.sha256(b"".join(p.read_bytes() for p in inputs)).hexdigest()[:12]
     for key, (reaction, col, log) in TARGETS.items():
-        done = OUT / "checkpoints" / f"{key}.json"
+        done = OUT / "checkpoints" / stamp / f"{key}.json"
         if done.exists():                                         # finished in an earlier run
             c = json.loads(done.read_text())
             results.append(c["result"]); feats[key] = c["features"]; curves += c["curves"]; repeats += c["repeats"]
@@ -160,7 +163,7 @@ def main():
         print(f"{key}: {name} [{setname} {len(cols)}] val {val['MAE']:.3g} test {test['MAE']:.3g} vs {base:.3g}; "
               f"repeat skill {skill.mean():+.2f}±{skill.std():.2f} -> {status}", flush=True)
         pd.DataFrame(results).round(3).to_csv(OUT / "results.csv", index=False)
-        done.parent.mkdir(exist_ok=True)
+        done.parent.mkdir(parents=True, exist_ok=True)
         done.write_text(json.dumps(dict(result=results[-1], features=feats[key],
                                         curves=[c for c in curves if c["target"] == key],
                                         repeats=[r for r in repeats if r["target"] == key])))

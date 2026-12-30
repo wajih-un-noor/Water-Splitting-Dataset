@@ -85,6 +85,8 @@ def evaluate(d, X, full=True):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    if not (ML / "outputs" / "data_clean.csv").exists():
+        raise SystemExit("Cleaned data not found. Run: python3 ml/clean.py first.")
     d, X = load(ML / "outputs")
     after, per_row = evaluate(d, X)
     y, g = d[ETA].to_numpy(float), d.DOI.to_numpy()
